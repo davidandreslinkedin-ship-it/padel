@@ -1,11 +1,24 @@
 on:
   schedule:
-    # Hora UTC: 08:00 y 21:00 en invierno, 09:00 y 22:00 en verano (hora de Madrid)
-    - cron: "0 7,20 * * *"
+    # Horas en UTC. Invierno (hora de Madrid = UTC+1):
+    #   6:00 una vez (foto de cómo está todo antes de que llegue el conserje)
+    #   cada 10 min de 6:30 a 8:50
+    #   cada 20 min de 9:00 a 9:40
+    #   cada hora de 10:00 a 22:00, y a las 22:30 (cuando se va el conserje)
+    # En verano (desde el último domingo de marzo) resta 1 a cada hora:
+    #   "0,30,40,50 4", "*/10 5-6", "0,20,40 7", "0 8-20" y "30 20"
+    - cron: "0,30,40,50 5 * * *"
+    - cron: "*/10 6-7 * * *"
+    - cron: "0,20,40 8 * * *"
+    - cron: "0 9-21 * * *"
+    - cron: "30 21 * * *"
   workflow_dispatch: {}   # botón para lanzarlo a mano
 
 permissions:
   contents: write
+
+concurrency:
+  group: padel   # evita que dos ejecuciones se pisen
 
 jobs:
   registrar:
@@ -21,6 +34,6 @@ jobs:
         run: |
           git config user.name "padel-bot"
           git config user.email "padel-bot@users.noreply.github.com"
-          git add reservas.csv ranking.csv
-          git diff --cached --quiet || git commit -m "Reservas $(date +%F)"
+          git add *.csv
+          git diff --cached --quiet || git commit -m "Reservas $(TZ=Europe/Madrid date '+%F %H:%M')"
           git push
