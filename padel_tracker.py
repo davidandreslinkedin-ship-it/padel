@@ -2,12 +2,14 @@
 """
 Registro de reservas de la pista de pádel Escalonia-Mirto.
 
-La web solo muestra hoy y mañana, así que este script hay que ejecutarlo
-a diario para ir acumulando el histórico.
+La web solo muestra hoy y mañana, así que este script se ejecuta varias
+veces al día para ir acumulando el histórico.
 
 Uso:      python padel_tracker.py
-Genera:   reservas.csv  (todas las franjas vistas, libres y reservadas)
-          ranking.csv   (viviendas ordenadas por número de reservas)
+Genera:   reservas.csv       todas las franjas vistas, libres y reservadas
+          ranking.csv        viviendas ordenadas por número de reservas
+          franjas.csv        qué franjas de pista se llenan más
+          horas_reserva.csv  a qué hora del día se hacen las reservas
 """
 import csv
 import re
@@ -24,21 +26,25 @@ URL = "https://padel.cpescaloniamirto.es/"
 BASE = Path(__file__).resolve().parent
 RESERVAS = BASE / "reservas.csv"
 RANKING = BASE / "ranking.csv"
+FRANJAS = BASE / "franjas.csv"
+HORAS = BASE / "horas_reserva.csv"
 TZ = ZoneInfo("Europe/Madrid")
 
 MESES = {"enero": 1, "febrero": 2, "marzo": 3, "abril": 4, "mayo": 5, "junio": 6,
          "julio": 7, "agosto": 8, "septiembre": 9, "setiembre": 9, "octubre": 10,
          "noviembre": 11, "diciembre": 12}
+FINDE = {"sábado", "sabado", "domingo"}
 
 RE_FECHA = re.compile(
     r"^(lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo),?\s+(\d{1,2})\s+de\s+([a-záéíóú]+)",
     re.I)
 RE_HORA = re.compile(r"^(\d{1,2}):(\d{2})\s*[-–]\s*(\d{1,2}):(\d{2})$")
 # Formato de reserva visto en la web: "P8 1-3" (portal, piso-puerta).
-# Si aparece otro formato, basta con ampliar este patrón.
 RE_RESERVA = re.compile(r"^P\s?\d+\s+\S+")
 
-CAMPOS = ["fecha", "dia_semana", "inicio", "fin", "minutos", "estado", "detectado"]
+# "antes" = estado anterior de la franja. Si era LIBRE y ahora está reservada,
+# "detectado" indica (aproximadamente) cuándo se hizo la reserva.
+CAMPOS = ["fecha", "dia_semana", "inicio", "fin", "minutos", "estado", "antes", "detectado"]
 
 
 def inferir_fecha(dia, mes, hoy):
@@ -103,8 +109,15 @@ def cargar():
 def guardar(registro):
     filas = sorted(registro.values(), key=lambda r: (r["fecha"], r["inicio"]))
     with RESERVAS.open("w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=CAMPOS)
+        w = csv.DictWriter(f, fieldnames=CAMPOS, extrasaction="ignore")
         w.writeheader()
+        w.writerows(filas)
+
+
+def escribir(ruta, cabecera, filas):
+    with ruta.open("w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(cabecera)
         w.writerows(filas)
 
 
@@ -122,17 +135,56 @@ def generar_ranking(registro):
         s["ultima"] = max(s["ultima"], r["fecha"])
 
     orden = sorted(stats.items(), key=lambda kv: (-kv[1]["reservas"], -kv[1]["minutos"]))
-    with RANKING.open("w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
-        w.writerow(["vivienda", "reservas", "horas", "franja_habitual", "dia_habitual", "ultima_reserva"])
-        for viv, s in orden:
-            w.writerow([viv, s["reservas"], round(s["minutos"] / 60, 1),
-                        s["franjas"].most_common(1)[0][0], s["dias"].most_common(1)[0][0],
-                        s["ultima"]])
+    escribir(RANKING,
+             ["vivienda", "reservas", "horas", "franja_habitual", "dia_habitual", "ultima_reserva"],
+             [[viv, s["reservas"], round(s["minutos"] / 60, 1),
+               s["franjas"].most_common(1)[0][0], s["dias"].most_common(1)[0][0], s["ultima"]]
+              for viv, s in orden])
 
+    print("RANKING DE VIVIENDAS")
     print(f"{'Vivienda':<12}{'Reservas':>9}{'Horas':>8}")
     for viv, s in orden[:15]:
         print(f"{viv:<12}{s['reservas']:>9}{s['minutos'] / 60:>8.1f}")
+
+
+def generar_franjas(registro, hoy):
+    """Ocupación de cada franja de pista. Solo días ya terminados."""
+    stats = defaultdict(lambda: [0, 0])  # días vistos, días reservada
+    for r in registro.values():
+        if r["fecha"] >= hoy.isoformat():
+            continue
+        tipo = "fin de semana" if r["dia_semana"] in FINDE else "laborable"
+        k = (tipo, f"{r['inicio']}-{r['fin']}")
+        stats[k][0] += 1
+        stats[k][1] += r["estado"] != "LIBRE"
+
+    orden = sorted(stats.items(), key=lambda kv: (-kv[1][1] / kv[1][0], -kv[1][1]))
+    escribir(FRANJAS, ["tipo_dia", "franja", "dias_vistos", "dias_reservada", "ocupacion_%"],
+             [[t, fr, v, res, round(100 * res / v)] for (t, fr), (v, res) in orden])
+
+    print("\nFRANJAS MÁS OCUPADAS")
+    for (t, fr), (v, res) in orden[:10]:
+        print(f"{t:<14}{fr:<14}{round(100 * res / v):>4}%  ({res}/{v} días)")
+
+
+def generar_horas_reserva(registro):
+    """Cuándo se hacen las reservas: franjas que pasaron de LIBRE a reservadas."""
+    tramos = Counter()
+    for r in registro.values():
+        if r["estado"] != "LIBRE" and r.get("antes") and r.get("detectado"):
+            h, m = map(int, r["detectado"][11:16].split(":"))
+            tramos[(h, 0 if m < 30 else 30)] += 1
+
+    total = sum(tramos.values())
+    filas = []
+    for (h, m), n in sorted(tramos.items()):
+        fin_h, fin_m = (h, 30) if m == 0 else (h + 1, 0)
+        filas.append([f"{h:02d}:{m:02d}-{fin_h:02d}:{fin_m:02d}", n, round(100 * n / total)])
+    escribir(HORAS, ["tramo_horario", "reservas_hechas", "porcentaje_%"], filas)
+
+    print("\nA QUÉ HORA SE RESERVA")
+    for tramo, n, pct in filas:
+        print(f"{tramo:<14}{n:>4}  {'█' * (pct // 4)} {pct}%")
 
 
 def main():
@@ -152,6 +204,7 @@ def main():
         previo = registro.get(clave)
         # Solo se reescribe si el estado cambia (nueva reserva, anulación...)
         if previo is None or previo["estado"] != s["estado"]:
+            s["antes"] = previo["estado"] if previo else ""
             s["detectado"] = detectado
             registro[clave] = s
             cambios += 1
@@ -159,6 +212,8 @@ def main():
     guardar(registro)
     print(f"{len(slots)} franjas leídas, {cambios} cambios.\n")
     generar_ranking(registro)
+    generar_franjas(registro, ahora.date())
+    generar_horas_reserva(registro)
 
 
 if __name__ == "__main__":
