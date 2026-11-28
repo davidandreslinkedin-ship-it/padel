@@ -7,6 +7,8 @@ veces al día para ir acumulando el histórico.
 
 Uso:      python padel_tracker.py
 Genera:   reservas.csv       todas las franjas vistas, libres y reservadas
+          cambios.csv        registro de cada cambio (reservas y anulaciones)
+          estado.csv         hora de la última comprobación
           ranking.csv        viviendas ordenadas por número de reservas
           franjas.csv        qué franjas de pista se llenan más
           horas_reserva.csv  a qué hora del día se hacen las reservas
@@ -28,6 +30,8 @@ RESERVAS = BASE / "reservas.csv"
 RANKING = BASE / "ranking.csv"
 FRANJAS = BASE / "franjas.csv"
 HORAS = BASE / "horas_reserva.csv"
+CAMBIOS = BASE / "cambios.csv"
+ESTADO = BASE / "estado.csv"
 TZ = ZoneInfo("Europe/Madrid")
 
 MESES = {"enero": 1, "febrero": 2, "marzo": 3, "abril": 4, "mayo": 5, "junio": 6,
@@ -45,6 +49,7 @@ RE_RESERVA = re.compile(r"^P\s?\d+\s+\S+")
 # "antes" = estado anterior de la franja. Si era LIBRE y ahora está reservada,
 # "detectado" indica (aproximadamente) cuándo se hizo la reserva.
 CAMPOS = ["fecha", "dia_semana", "inicio", "fin", "minutos", "estado", "antes", "detectado"]
+CAMPOS_CAMBIOS = ["fecha", "dia_semana", "inicio", "fin", "antes", "estado", "detectado"]
 
 
 def inferir_fecha(dia, mes, hoy):
@@ -198,7 +203,7 @@ def main():
 
     registro = cargar()
     detectado = ahora.strftime("%Y-%m-%d %H:%M")
-    cambios = 0
+    eventos = []
     for s in slots:
         clave = (s["fecha"], s["inicio"])
         previo = registro.get(clave)
@@ -207,10 +212,24 @@ def main():
             s["antes"] = previo["estado"] if previo else ""
             s["detectado"] = detectado
             registro[clave] = s
-            cambios += 1
+            eventos.append(s)
 
     guardar(registro)
-    print(f"{len(slots)} franjas leídas, {cambios} cambios.\n")
+
+    # Registro histórico de cambios: no se sobrescribe nunca, solo se añade.
+    if eventos:
+        nuevo = not CAMBIOS.exists()
+        with CAMBIOS.open("a", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=CAMPOS_CAMBIOS, extrasaction="ignore")
+            if nuevo:
+                w.writeheader()
+            w.writerows(eventos)
+
+    # Hora de la última comprobación, para saber que el sistema sigue vivo.
+    escribir(ESTADO, ["ultima_comprobacion", "franjas_leidas", "reservadas_ahora"],
+             [[detectado, len(slots), sum(s["estado"] != "LIBRE" for s in slots)]])
+
+    print(f"{len(slots)} franjas leídas, {len(eventos)} cambios.\n")
     generar_ranking(registro)
     generar_franjas(registro, ahora.date())
     generar_horas_reserva(registro)
