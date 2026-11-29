@@ -5,219 +5,257 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pista de pádel Marazuelos: quién reserva y cuándo</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎾</text></svg>">
+<meta name="theme-color" content="#0B1F3A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
   color-scheme: light;
-  --bg: #EEF3F6;
+  --bg: #F2F5FA;
   --surface: #FFFFFF;
-  --ink: #1B2433;
-  --muted: #5A6677;
-  --rule: #D7E0E8;
-  --court: #1D4F8F;
-  --court-line: rgba(255, 255, 255, .9);
-  --on-court: #FFFFFF;
-  --ball: #D6EA3C;
-  --bar: #1D4F8F;
-  --bar-track: #DFE8F1;
-  --focus: #1D4F8F;
+  --ink: #0E1A2B;
+  --muted: #64718A;
+  --rule: #E4E9F1;
+  --navy: #0B1F3A;
+  --navy-2: #13305A;
+  --primary: #2B5BFF;
+  --primary-soft: #E9EEFF;
+  --ball: #C9F23A;
+  --bar: var(--primary);
+  --bar-track: #E8EDF6;
   --on-bar: #FFFFFF;
-  --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", system-ui, sans-serif;
-  --body: "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --focus: #2B5BFF;
+  --shadow: 0 1px 2px rgba(14, 26, 43, .05), 0 6px 20px rgba(14, 26, 43, .06);
+  --font: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --bg: #0F1724;
-    --surface: #172235;
-    --ink: #E6ECF3;
-    --muted: #9AA8BA;
-    --rule: #26354C;
-    --court: #23579C;
-    --bar: #78A6E0;
-    --bar-track: #233249;
-    --focus: #D6EA3C;
-    --on-bar: #0F1724;
+    --bg: #08111F;
+    --surface: #111D30;
+    --ink: #E9EEF7;
+    --muted: #98A5BC;
+    --rule: #20304A;
+    --navy: #0D1C33;
+    --navy-2: #16294A;
+    --primary: #6A8DFF;
+    --primary-soft: #1A2A4F;
+    --bar-track: #1B2942;
+    --on-bar: #08111F;
+    --focus: #C9F23A;
+    --shadow: none;
   }
 }
 *, *::before, *::after { box-sizing: border-box; }
-:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font: 400 17px/1.55 var(--body);
-  -webkit-font-smoothing: antialiased;
-}
-main { max-width: 760px; margin: 0 auto; padding: 32px 20px 56px; }
+:root { padding-bottom: env(safe-area-inset-bottom, 0px); }
+html { scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 72px); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.55 var(--font); -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 18px; }
+strong, b { font-weight: 700; }
+.num, .big, .pos, .t, .slot b, td { font-variant-numeric: tabular-nums; }
 
-h1, h2, .big, .pos, .num {
-  font-family: var(--display);
-  font-variant-numeric: tabular-nums;
-}
-h1 { font-weight: 700; font-size: clamp(38px, 8vw, 58px); line-height: .95; margin: 0 0 12px; letter-spacing: -.01em; }
-h2 { font-weight: 600; font-size: 30px; line-height: 1.1; margin: 0 0 6px; }
-.lead { color: var(--muted); margin: 0 0 24px; max-width: 58ch; }
+/* Cabecera */
+.top { position: relative; overflow: hidden; background: linear-gradient(160deg, var(--navy-2), var(--navy) 60%); color: #fff;
+  padding: calc(env(safe-area-inset-top, 0px) + 30px) 0 26px; }
+.court-bg { position: absolute; right: -170px; top: 8px; width: 420px; height: 210px; opacity: .1; pointer-events: none; }
+.court-bg * { fill: none; stroke: #fff; stroke-width: 2; }
+.top .wrap { position: relative; }
+.top h1 { font-weight: 800; font-size: clamp(30px, 8vw, 44px); line-height: 1.05; letter-spacing: -.02em; margin: 0 0 10px; }
+.top .lead { color: rgba(255, 255, 255, .78); margin: 0 0 22px; max-width: 52ch; }
+.kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.kpi { background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .1); border-radius: 16px; padding: 12px 12px 10px; }
+.kpi .big { display: block; font-weight: 800; font-size: clamp(24px, 7vw, 34px); line-height: 1.1; }
+.kpi span:last-child { font-size: 13px; color: rgba(255, 255, 255, .75); line-height: 1.25; display: block; margin-top: 2px; }
+.kpi.hl .big { color: var(--ball); }
+.stamp { margin: 14px 0 0; font-size: 14px; color: rgba(255, 255, 255, .75); display: flex; align-items: flex-start; gap: 10px; }
+.stamp #stamp { flex: 1; }
+.live { width: 8px; height: 8px; margin-top: 7px; border-radius: 50%; background: var(--ball); box-shadow: 0 0 0 4px rgba(201, 242, 58, .2); flex: none; }
 
-/* Pista: la portada */
-.court {
-  position: relative;
-  aspect-ratio: 2 / 1;
-  background: var(--court);
-  border-radius: 12px;
-  color: var(--on-court);
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  overflow: hidden;
-}
-.court svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.half { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 8px; }
-.big { font-weight: 700; font-size: clamp(44px, 13vw, 84px); line-height: .9; }
-.half span:last-child { font-size: clamp(13px, 3.4vw, 16px); opacity: .9; max-width: 7em; line-height: 1.2; margin-top: 4px; }
-.stamp { color: var(--muted); font-size: 15px; margin: 12px 0 0; }
+/* Barra fija con el periodo */
+.bar { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); padding: calc(env(safe-area-inset-top, 0px) + 10px) 0 10px; border-bottom: 1px solid var(--rule); }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--bar-track); border-radius: 12px; padding: 4px; gap: 4px; }
+.seg button { font: 600 14px var(--font); color: var(--muted); background: none; border: 0; border-radius: 9px; padding: 9px 6px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+@media (prefers-color-scheme: dark) { .seg button[aria-pressed="true"] { background: var(--primary-soft); } }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
-/* Selector de periodo */
-.period { display: flex; flex-wrap: wrap; gap: 8px; margin: 36px 0 8px; }
-.period button {
-  font: 500 15px/1 var(--body);
-  color: var(--ink);
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  padding: 10px 16px;
-  cursor: pointer;
-}
-.period button[aria-pressed="true"] { background: var(--ball); border-color: var(--ball); color: #1B2433; font-weight: 600; }
-button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-
-section { margin-top: 40px; }
-.note { color: var(--muted); margin: 0 0 18px; max-width: 60ch; }
-.answer { margin: 0 0 18px; font-size: 18px; }
+main { padding-top: 6px; padding-bottom: 56px; }
+section { margin-top: 34px; }
+h2 { font-weight: 800; font-size: 22px; letter-spacing: -.01em; margin: 0 0 4px; }
+h3 { font-weight: 700; font-size: 16px; margin: 0; }
+.note { color: var(--muted); font-size: 15px; margin: 0 0 14px; max-width: 62ch; }
+.answer { margin: 0 0 14px; font-size: 16px; }
 .answer strong { white-space: nowrap; }
-.empty { color: var(--muted); background: var(--surface); border: 1px dashed var(--rule); border-radius: 10px; padding: 18px; margin: 0; }
-
-/* Ranking */
-.ranking { list-style: none; margin: 0; padding: 0; background: var(--surface); border-radius: 12px; }
-.ranking li {
-  display: grid;
-  grid-template-columns: 2.2em 1fr auto;
-  gap: 4px 14px;
-  align-items: center;
-  padding: 14px 16px;
-  border-top: 1px solid var(--rule);
-}
-.ranking li:first-child { border-top: 0; }
-.pos { font-size: 24px; font-weight: 600; color: var(--muted); text-align: right; }
-.who { font-weight: 600; font-size: 18px; }
-.habit { grid-column: 2 / 4; color: var(--muted); font-size: 15px; }
-.num { font-size: 22px; font-weight: 600; text-align: right; line-height: 1.1; }
-.num small { display: block; font: 400 14px var(--body); color: var(--muted); }
-.track { height: 8px; background: var(--bar-track); border-radius: 4px; overflow: hidden; }
-.fill { height: 100%; background: var(--bar); border-radius: 4px; transition: width .35s ease; }
-.ranking .track, .ranking .habit { grid-column: 2 / 4; }
-.ranking li:first-child .fill { background: var(--ball); }
-.more { display: block; margin: 12px auto 0; font: 500 15px var(--body); color: var(--ink); background: none; border: 1px solid var(--rule); border-radius: 999px; padding: 9px 16px; cursor: pointer; }
-
-/* Histograma de horas */
-.hist { background: var(--surface); border-radius: 12px; padding: 20px 16px 12px; overflow-x: auto; }
-.cols { display: flex; align-items: flex-end; gap: 3px; height: 180px; min-width: 100%; }
-.col { flex: 1 1 8px; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; }
-.col .n { font-size: 12px; white-space: nowrap; color: var(--muted); margin-bottom: 3px; font-variant-numeric: tabular-nums; }
-.col .b { width: 100%; background: var(--bar); border-radius: 3px 3px 0 0; min-height: 2px; transition: height .35s ease; }
-.col.top .b { background: var(--ball); }
-.axis { display: flex; gap: 3px; min-width: 100%; border-top: 1px solid var(--rule); padding-top: 6px; }
-.axis span { flex: 1 1 8px; min-width: 0; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: visible; }
-
-/* Hoy y mañana */
-.days { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-.day { background: var(--surface); border-radius: 12px; padding: 14px 16px; }
-.day h3 { font: 600 20px var(--display); margin: 0 0 6px; }
-.day ul { list-style: none; margin: 0; padding: 0; }
-.day li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
-.day li:first-child { border-top: 0; }
-.day .free { color: var(--muted); }
-.day .taken { font-weight: 600; }
-
-
-/* Aviso de sistema y de pocos datos */
-.alert { background: #FFF4D6; color: #5A4300; border-radius: 10px; padding: 12px 14px; margin: 12px 0 0; font-size: 15px; }
+.alert { background: #FFF3D1; color: #5A4300; border-radius: 14px; padding: 12px 14px; margin: 16px 0 0; font-size: 15px; }
 @media (prefers-color-scheme: dark) { .alert { background: #3A3110; color: #F3E3A8; } }
-.caveat { color: var(--muted); font-size: 15px; margin: 0; }
+.caveat { color: var(--muted); font-size: 14px; margin: 14px 0 0; }
+
+.card, .ranking, .hist, .heat, .dots, .diary, .empty { background: var(--surface); border-radius: 18px; box-shadow: var(--shadow); }
+@media (prefers-color-scheme: dark) { .card, .ranking, .hist, .heat, .dots, .diary, .empty { border: 1px solid var(--rule); } }
+.card.pad { padding: 14px 16px 10px; margin-bottom: 14px; }
+.empty { color: var(--muted); padding: 18px; margin: 0; }
+.more, .linkish { font-family: var(--font); }
+.more { display: block; margin: 14px auto 0; font-weight: 700; font-size: 14px; color: var(--primary); background: var(--primary-soft); border: 0; border-radius: 999px; padding: 10px 18px; cursor: pointer; }
+.linkish { background: none; border: 0; padding: 0; font: inherit; font-weight: 700; color: var(--primary); cursor: pointer; }
+
+/* Avatares por portal */
+.av { width: 40px; height: 40px; border-radius: 50%; display: inline-grid; place-items: center; flex: none;
+  background: var(--primary-soft); color: var(--primary); font-weight: 800; font-size: 13px; letter-spacing: -.02em; }
+.av.gold { background: var(--ball); color: #0E1A2B; }
+.av.sm { width: 28px; height: 28px; font-size: 10.5px; }
+.av.ghost { background: var(--bar-track); color: var(--muted); }
 
 /* Reparto */
-.share { display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: var(--bar-track); margin: 0 0 6px; }
+.share { display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: var(--bar-track); margin: 2px 0 8px; }
 .share .a { background: var(--ball); }
-.share .b { background: var(--bar); opacity: .55; }
-.share-legend { display: flex; flex-wrap: wrap; gap: 4px 18px; color: var(--muted); font-size: 14px; margin: 0 0 18px; }
-.share-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.share .b { background: var(--primary); opacity: .5; }
+.share-legend { display: flex; flex-wrap: wrap; gap: 4px 18px; color: var(--muted); font-size: 13px; }
+.share-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
 
-/* Mapa de calor día x hora */
-.heat { background: var(--surface); border-radius: 12px; padding: 14px 12px; overflow-x: auto; }
-.heat table { border-collapse: separate; border-spacing: 3px; width: 100%; min-width: 320px; font-variant-numeric: tabular-nums; }
-.heat th { font: 600 14px var(--body); color: var(--muted); padding: 2px 0 4px; }
-.heat th[scope="row"] { text-align: right; padding-right: 8px; white-space: nowrap; }
-.heat td { text-align: center; font-size: 13px; font-weight: 600; height: 34px; border-radius: 5px;
-  background: color-mix(in srgb, var(--bar) calc(var(--p) * 1%), var(--bar-track)); }
+/* Ranking */
+.ranking { list-style: none; margin: 0; padding: 4px 0; }
+.ranking li + li { border-top: 1px solid var(--rule); }
+.rk { display: grid; grid-template-columns: 1.3em 40px 1fr auto 16px; gap: 6px 12px; align-items: center; width: 100%;
+  padding: 12px 16px; background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.rk .pos { color: var(--muted); font-weight: 700; font-size: 14px; text-align: center; }
+.rk .who { min-width: 0; }
+.rk .who strong { display: block; font-size: 16px; }
+.rk .who small { display: block; color: var(--muted); font-size: 13px; line-height: 1.35; }
+.rk .num { font-weight: 800; font-size: 20px; text-align: right; line-height: 1.1; }
+.rk .num small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); }
+.chev { width: 16px; height: 16px; color: var(--muted); transition: transform .2s ease; }
+.rk[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.track { grid-column: 3 / 6; display: block; height: 6px; background: var(--bar-track); border-radius: 3px; overflow: hidden; }
+.fill { display: block; height: 100%; background: var(--primary); border-radius: 3px; transition: width .35s ease; }
+.ranking li:first-child .fill { background: var(--ball); }
+.ficha { margin: 0 16px 14px; padding: 14px; background: var(--primary-soft); border-radius: 14px; font-size: 15px; }
+.ficha p { margin: 0 0 8px; }
+.ficha ul { list-style: none; margin: 0; padding: 0; }
+.ficha li { padding: 7px 0; border-top: 1px solid color-mix(in srgb, var(--primary) 18%, transparent); }
+.ficha li:first-child { border-top: 0; }
+
+/* Histograma */
+.hist { padding: 18px 14px 10px; overflow-x: auto; }
+.cols { display: flex; align-items: flex-end; gap: 3px; height: 170px; min-width: 100%; }
+.col { flex: 1 1 8px; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; }
+.col .n { font-size: 11px; color: var(--muted); margin-bottom: 3px; white-space: nowrap; font-weight: 600; }
+.col .b { width: 100%; background: var(--primary); border-radius: 4px 4px 1px 1px; min-height: 2px; transition: height .35s ease; opacity: .85; }
+.col.top .b { background: var(--ball); opacity: 1; }
+.axis { display: flex; gap: 3px; min-width: 100%; border-top: 1px solid var(--rule); padding-top: 6px; }
+.axis span { flex: 1 1 8px; min-width: 0; font-size: 11px; color: var(--muted); white-space: nowrap; }
+
+/* Quién reserva antes */
+.dots { padding: 12px 12px 6px; }
+.dots svg { display: block; width: 100%; }
+.dots .lab { fill: var(--ink); font: 700 12px var(--font); }
+.dots .tick { fill: var(--muted); font: 500 11px var(--font); }
+.dots .grid { stroke: var(--rule); stroke-width: 1; }
+.dots .band { fill: var(--ball); fill-opacity: .25; }
+.dots .dot { fill: var(--primary); fill-opacity: .65; }
+
+/* Mapa de calor */
+.heat { padding: 14px 12px; overflow-x: auto; }
+.heat table { border-collapse: separate; border-spacing: 4px; width: 100%; min-width: 320px; }
+.heat th { font-weight: 700; font-size: 13px; color: var(--muted); padding: 2px 0 4px; }
+.heat th[scope="row"] { text-align: right; padding-right: 6px; white-space: nowrap; }
+.heat td { text-align: center; font-size: 12.5px; font-weight: 700; height: 34px; border-radius: 9px;
+  background: color-mix(in srgb, var(--primary) calc(var(--p) * 1%), var(--bar-track)); }
 .heat td.hi { color: var(--on-bar); }
 .heat td.na { background: transparent; color: var(--muted); font-weight: 400; }
-.heat-key { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; margin-top: 10px; }
-.heat-key span.g { flex: 0 0 120px; height: 10px; border-radius: 5px; background: linear-gradient(90deg, var(--bar-track), var(--bar)); }
+.heat-key { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; margin-top: 10px; }
+.heat-key .g { flex: 0 0 120px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--bar-track), var(--primary)); }
 
-footer { margin-top: 48px; color: var(--muted); font-size: 15px; }
+/* Hoy y mañana: pastillas de horario */
+.dayh { margin: 18px 0 10px; }
+.dayh:first-child { margin-top: 0; }
+.slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
+.slot { border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 1px; min-height: 58px; }
+.slot b { font-size: 17px; font-weight: 800; }
+.slot span { font-size: 13px; }
+.slot.free { background: var(--surface); border: 1.5px solid var(--primary); color: var(--primary); }
+.slot.free span { font-weight: 600; }
+.slot.taken { background: var(--bar-track); color: var(--muted); border: 1.5px solid transparent; }
+.slot.taken b { color: var(--ink); }
+
+/* Diario */
+.search { position: relative; margin-bottom: 14px; }
+.search svg { position: absolute; left: 14px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+.search input { width: 100%; font: 500 16px var(--font); color: var(--ink); background: var(--surface); border: 1px solid var(--rule);
+  border-radius: 14px; padding: 13px 14px 13px 42px; box-shadow: var(--shadow); }
+.diary { padding: 6px 16px 8px; margin-bottom: 12px; }
+.diary h3 { margin: 12px 0 4px; }
+.entry { display: grid; grid-template-columns: 6em 28px 1fr; gap: 2px 10px; align-items: center; padding: 10px 0; border-top: 1px solid var(--rule); }
+.entry:first-of-type { border-top: 0; }
+.entry .t { color: var(--muted); font-size: 14px; font-weight: 600; }
+.entry .w { font-weight: 700; }
+.entry .m { grid-column: 3; color: var(--muted); font-size: 13.5px; line-height: 1.4; }
+.entry.cancel .w { font-weight: 500; color: var(--muted); }
+
+footer { margin-top: 44px; color: var(--muted); font-size: 14px; }
 footer a { color: inherit; }
 
-@media (prefers-reduced-motion: reduce) { .fill, .col .b { transition: none; } }
+@media (max-width: 380px) { .kpis { gap: 6px; } .kpi { padding: 10px 8px 8px; } .rk { gap: 6px 10px; padding: 12px; } }
+@media (prefers-reduced-motion: reduce) { .fill, .col .b, .chev { transition: none; } }
 </style>
 </head>
 <body>
-<main>
-  <header>
-    <h1>Pista de pádel<br>Marazuelos</h1>
-    <p class="lead">Quién reserva la pista, qué horarios se llenan y a qué hora se hacen las reservas. Se actualiza sola varias veces al día.</p>
-    <div class="court" aria-label="Resumen">
-      <svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true">
-        <g fill="none" stroke="var(--court-line)" stroke-width="1.5" vector-effect="non-scaling-stroke">
-          <rect x="6" y="6" width="188" height="88" vector-effect="non-scaling-stroke"/>
-          <line x1="100" y1="2" x2="100" y2="98" stroke-width="3" vector-effect="non-scaling-stroke"/>
-          <g opacity=".35">
-            <line x1="34.7" y1="6" x2="34.7" y2="94" vector-effect="non-scaling-stroke"/>
-            <line x1="165.3" y1="6" x2="165.3" y2="94" vector-effect="non-scaling-stroke"/>
-            <line x1="34.7" y1="50" x2="165.3" y2="50" vector-effect="non-scaling-stroke"/>
-          </g>
-        </g>
-      </svg>
-      <div class="half"><span class="big" id="s-res">–</span><span>reservas registradas</span></div>
-      <div class="half"><span class="big" id="s-viv">–</span><span>viviendas distintas</span></div>
+<header class="top">
+  <svg class="court-bg" viewBox="0 0 400 200" aria-hidden="true">
+    <rect x="10" y="10" width="380" height="180" rx="4"/>
+    <line x1="200" y1="4" x2="200" y2="196" style="stroke-width:4"/>
+    <line x1="72" y1="10" x2="72" y2="190"/><line x1="328" y1="10" x2="328" y2="190"/>
+    <line x1="72" y1="100" x2="328" y2="100"/>
+  </svg>
+  <div class="wrap">
+    <h1>Pista de pádel Marazuelos</h1>
+    <p class="lead">Quién reserva, qué horarios se llenan y a qué hora se hacen las reservas.</p>
+    <div class="kpis">
+      <div class="kpi"><span class="big" id="s-res">–</span><span>reservas registradas</span></div>
+      <div class="kpi"><span class="big" id="s-viv">–</span><span>viviendas distintas</span></div>
+      <div class="kpi hl"><span class="big" id="s-ocu">–</span><span>de ocupación</span></div>
     </div>
-    <p class="stamp" id="stamp">Cargando datos…</p>
-    <p class="alert" id="alerta" hidden></p>
-  </header>
-
-  <div class="period" role="group" aria-label="Periodo">
-    <button type="button" data-days="7" aria-pressed="false">7 días</button>
-    <button type="button" data-days="30" aria-pressed="false">30 días</button>
-    <button type="button" data-days="0" aria-pressed="true">Todo</button>
+    <p class="stamp"><span class="live" aria-hidden="true"></span><span id="stamp">Cargando datos…</span></p>
   </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="seg period" role="group" aria-label="Periodo">
+      <button type="button" data-days="7" aria-pressed="false">7 días</button>
+      <button type="button" data-days="30" aria-pressed="false">30 días</button>
+      <button type="button" data-days="0" aria-pressed="true">Todo</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <p class="alert" id="alerta" hidden></p>
   <p class="caveat" id="caveat" hidden></p>
 
   <section>
     <h2>Quién reserva más</h2>
-    <p class="note">Viviendas ordenadas por número de reservas en el periodo elegido.</p>
+    <p class="note">Pulsa una vivienda para ver a qué hora suele reservar y todas sus reservas.</p>
     <div id="reparto"></div>
     <div id="ranking"></div>
   </section>
 
   <section>
     <h2>A qué hora se reserva</h2>
-    <p class="note">Momento del día en que una franja libre pasa a estar reservada, en tramos de media hora.</p>
+    <p class="note">Momento del día en que un horario libre pasa a estar reservado, en tramos de media hora.</p>
     <div id="horas"></div>
   </section>
 
   <section>
+    <h2>Quién reserva antes</h2>
+    <p class="note">Cada punto es una reserva, colocado a la hora en que se hizo. Arriba, las viviendas que suelen reservar más temprano. La franja sombreada va de 6:30 a 9:00.</p>
+    <div id="madrugadores"></div>
+  </section>
+
+  <section>
     <h2>Horarios más reservados</h2>
-    <p class="note">Porcentaje de días en que cada horario estuvo reservado, según el día de la semana. Cuanto más oscuro, más demanda. Solo cuenta días ya terminados.</p>
+    <p class="note">Porcentaje de días en que cada horario estuvo reservado. Cuanto más intenso el color, más demanda. Solo cuenta días ya terminados.</p>
     <div id="franjas"></div>
   </section>
 
@@ -226,11 +264,20 @@ footer a { color: inherit; }
     <div id="proximas"></div>
   </section>
 
+  <section id="diario-sec">
+    <h2>Diario de reservas</h2>
+    <p class="note">Cada reserva con el día que se juega, la vivienda y cuándo se hizo.</p>
+    <div class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input type="search" id="buscar" placeholder="Busca un portal o vivienda, p. ej. P17" autocomplete="off" aria-label="Buscar portal o vivienda">
+    </div>
+    <div id="diario"></div>
+  </section>
+
   <footer>
-    <p>Datos tomados automáticamente de <a href="https://padel.cpescaloniamirto.es/">padel.cpescaloniamirto.es</a>. Puedes descargar los datos completos: <a href="reservas.csv" download>reservas.csv</a> y <a href="cambios.csv" download>cambios.csv</a> (historial de reservas y anulaciones).</p>
+    <p>Datos tomados automáticamente de <a href="https://padel.cpescaloniamirto.es/">padel.cpescaloniamirto.es</a>. Descarga los datos completos: <a href="reservas.csv" download>reservas.csv</a> y <a href="cambios.csv" download>cambios.csv</a> (historial de reservas y anulaciones).</p>
   </footer>
 </main>
-
 <script>
 const PLURAL = { "sábado": "sábados", "sabado": "sábados", "domingo": "domingos" };
 const FINDE = new Set(["sábado", "sabado", "domingo"]);
@@ -238,9 +285,9 @@ const DIAS = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "
 const INICIAL = ["L", "M", "X", "J", "V", "S", "D"];
 const normDia = d => d.replace("miercoles", "miércoles").replace("sabado", "sábado");
 let ALL = [], CAMBIOS = [], ESTADO = null;
-let periodo = 0;
-let verTodos = false;
+let periodo = 0, verTodos = false, diasDiario = 7, consulta = "";
 
+/* ---------- Utilidades ---------- */
 function parseCSV(text) {
   const rows = []; let row = [], f = "", q = false;
   for (let i = 0; i < text.length; i++) {
@@ -256,19 +303,40 @@ function parseCSV(text) {
   if (!head) return [];
   return data.filter(r => r.length > 1).map(r => Object.fromEntries(head.map((k, i) => [k, r[i] ?? ""])));
 }
-
 const pad = n => String(n).padStart(2, "0");
 const isoLocal = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const parseISO = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
 const parseStamp = s => { const [f, h] = s.split(" "); const d = parseISO(f); const [hh, mm] = h.split(":").map(Number); d.setHours(hh, mm); return d; };
 const fechaLarga = s => parseISO(s).toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" });
 const fechaCorta = s => parseISO(s).toLocaleDateString("es-ES", { day: "numeric", month: "long" });
+const fechaMini = s => parseISO(s).toLocaleDateString("es-ES", { weekday: "short", day: "numeric", month: "short" });
 const horas = min => (min / 60).toLocaleString("es-ES", { maximumFractionDigits: 1 });
 const hm = s => s.replace(/^0/, "");
+const minToHM = m => `${Math.floor(m / 60)}:${pad(m % 60)}`;
 const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const reservada = r => r.estado && r.estado !== "LIBRE";
+const conHora = r => reservada(r) && r.antes && r.detectado;   // reservas cuyo momento se conoce
 const hoyISO = () => isoLocal(new Date());
 const pct = (a, b) => Math.round(100 * a / b);
+const mediana = xs => { const s = [...xs].sort((a, b) => a - b), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
+const minutosDet = r => { const [h, m] = r.detectado.slice(11, 16).split(":").map(Number); return h * 60 + m; };
+const diasAntes = r => Math.round((parseISO(r.fecha) - parseISO(r.detectado.slice(0, 10))) / 864e5);
+const portal = v => v.split(" ")[0];
+const avatar = (v, extra = "") => `<span class="av${extra}" aria-hidden="true">${esc(portal(v))}</span>`;
+const CHEVRON = `<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const listaTexto = xs => xs.length > 1 ? xs.slice(0, -1).join(", ") + " y " + xs.at(-1) : (xs[0] || "");
+
+function nombreDia(f) {
+  const hoy = hoyISO(), d = new Date();
+  d.setDate(d.getDate() - 1); const ayer = isoLocal(d);
+  d.setDate(d.getDate() + 2); const man = isoLocal(d);
+  const largo = fechaLarga(f);
+  const cap = largo.charAt(0).toUpperCase() + largo.slice(1);
+  if (f === hoy) return `Hoy, ${fechaCorta(f)}`;
+  if (f === ayer) return `Ayer, ${fechaCorta(f)}`;
+  if (f === man) return `Mañana, ${fechaCorta(f)}`;
+  return cap;
+}
 
 function cuando(stamp) {
   const f = stamp.slice(0, 10), h = hm(stamp.slice(11, 16));
@@ -278,18 +346,49 @@ function cuando(stamp) {
   return `el ${fechaCorta(f)} a las ${h}`;
 }
 
+function antelacionTxt(h) {
+  if (h < 0) return "con la franja ya empezada";
+  if (h < 1) return "con menos de 1 h de antelación";
+  h = Math.round(h);
+  if (h < 24) return `con ${h} h de antelación`;
+  const d = Math.floor(h / 24), r = h % 24;
+  return `con ${d} ${d === 1 ? "día" : "días"}${r ? ` y ${r} h` : ""} de antelación`;
+}
+
+/* Frase de cuándo se hizo una reserva */
+function momento(r) {
+  if (!conHora(r)) return "Hora de reserva desconocida";
+  const d = diasAntes(r);
+  const dia = d <= 0 ? "el mismo día" : d === 1 ? "el día antes" : `${d} días antes`;
+  const t = hm(r.detectado.slice(11, 16));
+  const ant = antelacionTxt((parseStamp(`${r.fecha} ${r.inicio}`) - parseStamp(r.detectado)) / 36e5);
+  if (minutosDet(r) < 6 * 60 + 30) return `Reservó ${dia} de madrugada (antes de las ${t}), ${ant}`;
+  return `Reservó ${dia} a las ${t}, ${ant}`;
+}
+
+function coincide(viv, q) {
+  q = q.trim().toUpperCase().replace(/\s+/g, " ");
+  if (!q) return true;
+  const V = viv.toUpperCase();
+  if (/^P\s?\d+$/.test(q)) return V.split(" ")[0] === q.replace(" ", "");  // "P1" no coincide con "P17"
+  return V.includes(q);
+}
+
 function desdeISO() {
   if (!periodo) return "";
   const d = new Date(); d.setDate(d.getDate() - (periodo - 1));
   return isoLocal(d);
 }
 const enPeriodo = rows => { const d = desdeISO(); return d ? rows.filter(r => r.fecha >= d) : rows; };
+const cancelaciones = () => { const d = desdeISO(); return CAMBIOS.filter(c => (!d || c.fecha >= d) && c.antes && c.antes !== "LIBRE" && c.estado !== c.antes); };
 
 /* ---------- Cabecera ---------- */
 function pintarResumen() {
   const res = ALL.filter(reservada);
   document.getElementById("s-res").textContent = res.length.toLocaleString("es-ES");
   document.getElementById("s-viv").textContent = new Set(res.map(r => r.estado)).size;
+  const pasados = ALL.filter(r => r.fecha < hoyISO());
+  document.getElementById("s-ocu").textContent = pasados.length ? `${pct(pasados.filter(reservada).length, pasados.length)} %` : "–";
   const fechas = ALL.map(r => r.fecha).sort();
   const partes = [];
   const ultima = ESTADO?.ultima_comprobacion || ALL.map(r => r.detectado).filter(Boolean).sort().at(-1);
@@ -301,69 +400,98 @@ function pintarResumen() {
   if (ultima && (Date.now() - parseStamp(ultima)) / 36e5 > 10) {
     alerta.textContent = "⚠️ Hace más de 10 horas que no se comprueba la web de reservas, así que estos datos pueden no estar al día.";
     alerta.hidden = false;
+    document.querySelector(".live").style.background = "#9AA5B8";
   }
-
   const hoy = hoyISO();
-  const diasCompletos = new Set(ALL.filter(r => r.fecha < hoy).map(r => r.fecha)).size;
+  const n = new Set(ALL.filter(r => r.fecha < hoy).map(r => r.fecha)).size;
   const cav = document.getElementById("caveat");
-  if (diasCompletos < 14) {
-    cav.textContent = `Llevamos ${diasCompletos === 1 ? "solo 1 día completo" : `solo ${diasCompletos} días completos`} de datos, así que los porcentajes todavía pueden cambiar bastante. A partir de dos semanas serán más fiables.`;
+  if (n < 14) {
+    const cuantos = n === 0 ? "Todavía no hay ningún día completo de datos" : n === 1 ? "Llevamos solo 1 día completo de datos" : `Llevamos solo ${n} días completos de datos`;
+    cav.textContent = `${cuantos}, así que los porcentajes todavía pueden cambiar bastante. A partir de dos semanas serán más fiables.`;
     cav.hidden = false;
   }
 }
 
-/* ---------- Ranking y reparto ---------- */
-function anulacionesPorVivienda() {
-  const d = desdeISO(), m = new Map();
-  for (const c of CAMBIOS) {
-    if (d && c.fecha < d) continue;
-    if (c.antes && c.antes !== "LIBRE" && c.estado !== c.antes) m.set(c.antes, (m.get(c.antes) || 0) + 1);
+/* ---------- Ranking, reparto y ficha de cada vivienda ---------- */
+function statsPorVivienda(rows) {
+  const st = new Map();
+  for (const r of rows.filter(reservada)) {
+    const s = st.get(r.estado) || { n: 0, min: 0, dias: {}, franjas: {}, filas: [] };
+    s.n++; s.min += +r.minutos || 0;
+    s.dias[r.dia_semana] = (s.dias[r.dia_semana] || 0) + 1;
+    s.franjas[r.inicio] = (s.franjas[r.inicio] || 0) + 1;
+    s.filas.push(r);
+    st.set(r.estado, s);
   }
-  return m;
+  return st;
+}
+const masFrecuente = o => Object.entries(o).sort((a, b) => b[1] - a[1])[0][0];
+
+function fichaHTML(viv, s, anul) {
+  const conocidas = s.filas.filter(conHora);
+  const dia = PLURAL[masFrecuente(s.dias)] || masFrecuente(s.dias);
+  const juega = `para jugar sobre todo los ${dia} a las ${hm(masFrecuente(s.franjas))}`;
+  let resumen;
+  if (conocidas.length) {
+    const t = Math.round(mediana(conocidas.map(minutosDet)) / 5) * 5;
+    const cat = { 0: 0, 1: 0, 2: 0 };
+    conocidas.forEach(r => cat[Math.min(Math.max(diasAntes(r), 0), 2)]++);
+    const k = Object.entries(cat).sort((a, b) => b[1] - a[1])[0][0];
+    const ant = k === "0" ? "el mismo día" : k === "1" ? "el día antes" : "con dos o más días";
+    resumen = `<strong>${esc(viv)}</strong> suele reservar hacia las <strong>${minToHM(t)}</strong>, normalmente ${ant}, ${juega}.`;
+    if (conocidas.length < s.n) resumen += ` De ${s.n - conocidas.length} de sus reservas no se sabe la hora.`;
+  } else {
+    resumen = `<strong>${esc(viv)}</strong> reserva ${juega}. Aún no se sabe a qué hora suele hacer las reservas.`;
+  }
+  if (anul) resumen += ` Ha anulado ${anul} ${anul === 1 ? "vez" : "veces"}.`;
+  const filas = [...s.filas].sort((a, b) => (b.fecha + b.inicio).localeCompare(a.fecha + a.inicio));
+  const max = 12;
+  return `<p>${resumen}</p>
+    <ul>${filas.slice(0, max).map(r => `<li><strong>${fechaMini(r.fecha)}, ${hm(r.inicio)}–${hm(r.fin)}.</strong> ${momento(r)}.</li>`).join("")}</ul>
+    <p style="margin-top:10px"><button class="linkish" type="button" data-ver="${esc(viv)}">Ver todas en el diario</button></p>`;
 }
 
 function pintarRanking(rows) {
   const box = document.getElementById("ranking"), rep = document.getElementById("reparto");
-  const st = new Map();
-  for (const r of rows.filter(reservada)) {
-    const s = st.get(r.estado) || { n: 0, min: 0, dias: {}, franjas: {} };
-    s.n++; s.min += +r.minutos || 0;
-    s.dias[r.dia_semana] = (s.dias[r.dia_semana] || 0) + 1;
-    s.franjas[r.inicio] = (s.franjas[r.inicio] || 0) + 1;
-    st.set(r.estado, s);
-  }
-  const top = o => Object.entries(o).sort((a, b) => b[1] - a[1])[0][0];
+  const st = statsPorVivienda(rows);
   const lista = [...st.entries()].sort((a, b) => b[1].n - a[1].n || b[1].min - a[1].min);
   if (!lista.length) { rep.innerHTML = ""; box.innerHTML = `<p class="empty">No hay reservas en este periodo.</p>`; return; }
 
-  // Reparto: cuánto se concentran las reservas en las viviendas que más reservan
-  const total = lista.reduce((a, [, s]) => a + s.n, 0);
-  const k = 5;
+  const total = lista.reduce((a, [, s]) => a + s.n, 0), k = 5;
   if (lista.length > k) {
-    const topN = lista.slice(0, k).reduce((a, [, s]) => a + s.n, 0);
-    const p = pct(topN, total);
+    const topN = lista.slice(0, k).reduce((a, [, s]) => a + s.n, 0), p = pct(topN, total);
     rep.innerHTML = `
       <p class="answer">Han reservado <strong>${lista.length} viviendas</strong>. Las ${k} que más reservan se llevan el <strong>${p} %</strong> de todas las reservas.</p>
-      <div class="share" role="img" aria-label="${p} % para las ${k} viviendas que más reservan"><div class="a" style="width:${p}%"></div><div class="b" style="width:${100 - p}%"></div></div>
-      <div class="share-legend"><span><i style="background:var(--ball)"></i>${k} viviendas: ${topN} reservas</span><span><i style="background:var(--bar);opacity:.55"></i>Otras ${lista.length - k}: ${total - topN} reservas</span></div>`;
+      <div class="card pad"><div class="share" role="img" aria-label="${p} % para las ${k} viviendas que más reservan"><div class="a" style="width:${p}%"></div><div class="b" style="width:${100 - p}%"></div></div>
+      <div class="share-legend"><span><i style="background:var(--ball)"></i>${k} viviendas: ${topN} reservas</span><span><i style="background:var(--bar);opacity:.55"></i>Otras ${lista.length - k}: ${total - topN} reservas</span></div></div>`;
   } else {
     rep.innerHTML = `<p class="answer">Han reservado <strong>${lista.length} ${lista.length === 1 ? "vivienda" : "viviendas"}</strong> en este periodo.</p>`;
   }
 
-  const anul = anulacionesPorVivienda();
+  const anul = new Map();
+  cancelaciones().forEach(c => anul.set(c.antes, (anul.get(c.antes) || 0) + 1));
   const max = lista[0][1].n;
   const visibles = verTodos ? lista : lista.slice(0, 10);
-  box.innerHTML = `<ol class="ranking">${visibles.map(([viv, s], i) => {
-    const a = anul.get(viv) || 0;
-    return `
+  box.innerHTML = `<ol class="ranking">${visibles.map(([viv, s], i) => `
     <li>
-      <span class="pos">${i + 1}</span>
-      <span class="who">${esc(viv)}</span>
-      <span class="num">${s.n}<small>${horas(s.min)} h</small></span>
-      <div class="track"><div class="fill" style="width:${(100 * s.n / max).toFixed(1)}%"></div></div>
-      <span class="habit">Suele jugar los ${PLURAL[top(s.dias)] || top(s.dias)} a las ${hm(top(s.franjas))}.${a ? ` ${a} ${a === 1 ? "anulación" : "anulaciones"}.` : ""}</span>
-    </li>`; }).join("")}</ol>` +
+      <button class="rk" type="button" aria-expanded="false" aria-controls="f${i}">
+        <span class="pos">${i + 1}</span>
+        ${avatar(viv, i === 0 ? " gold" : "")}
+        <span class="who"><strong>${esc(viv)}</strong><small>Los ${PLURAL[masFrecuente(s.dias)] || masFrecuente(s.dias)} a las ${hm(masFrecuente(s.franjas))}${anul.get(viv) ? `, ${anul.get(viv)} ${anul.get(viv) === 1 ? "anulación" : "anulaciones"}` : ""}</small></span>
+        <span class="num">${s.n}<small>${horas(s.min)} h</small></span>
+        ${CHEVRON}
+        <span class="track"><span class="fill" style="width:${(100 * s.n / max).toFixed(1)}%"></span></span>
+      </button>
+      <div class="ficha" id="f${i}" hidden>${fichaHTML(viv, s, anul.get(viv) || 0)}</div>
+    </li>`).join("")}</ol>` +
     (lista.length > 10 ? `<button class="more" type="button" id="more">${verTodos ? "Ver solo las 10 primeras" : `Ver las ${lista.length} viviendas`}</button>` : "");
+
+  box.querySelectorAll(".rk").forEach(b => b.addEventListener("click", () => {
+    const abierto = b.getAttribute("aria-expanded") === "true";
+    b.setAttribute("aria-expanded", !abierto);
+    document.getElementById(b.getAttribute("aria-controls")).hidden = abierto;
+  }));
+  box.querySelectorAll("[data-ver]").forEach(b => b.addEventListener("click", () => irAlDiario(b.dataset.ver)));
   const more = document.getElementById("more");
   if (more) more.onclick = () => { verTodos = !verTodos; pintarRanking(enPeriodo(ALL)); };
 }
@@ -373,25 +501,20 @@ function pintarHoras(rows) {
   const box = document.getElementById("horas");
   const c = new Map();
   let mismoDia = 0, diaAntes = 0, antes = 0;
-  for (const r of rows) {
-    if (!reservada(r) || !r.antes || !r.detectado) continue;
-    const [h, m] = r.detectado.slice(11, 16).split(":").map(Number);
-    const k = h * 60 + (m < 30 ? 0 : 30);
+  for (const r of rows.filter(conHora)) {
+    const m = minutosDet(r), k = m - (m % 30);
     c.set(k, (c.get(k) || 0) + 1);
-    const dias = Math.round((parseISO(r.fecha) - parseISO(r.detectado.slice(0, 10))) / 864e5);
-    if (dias <= 0) mismoDia++; else if (dias === 1) diaAntes++; else antes++;
+    const d = diasAntes(r);
+    if (d <= 0) mismoDia++; else if (d === 1) diaAntes++; else antes++;
   }
   if (!c.size) {
     box.innerHTML = `<p class="empty">Aún no hay reservas cuyo momento se haya podido medir. Aparecerán en cuanto alguien reserve un horario que antes estaba libre.</p>`;
     return;
   }
-  const keys = [...c.keys()];
-  const desde = Math.min(...keys), hasta = Math.max(...keys);
-  const total = [...c.values()].reduce((a, b) => a + b, 0);
-  const max = Math.max(...c.values());
+  const keys = [...c.keys()], desde = Math.min(...keys), hasta = Math.max(...keys);
+  const total = [...c.values()].reduce((a, b) => a + b, 0), max = Math.max(...c.values());
   const bins = [];
   for (let k = desde; k <= hasta; k += 30) bins.push([k, c.get(k) || 0]);
-  const lbl = k => `${Math.floor(k / 60)}:${pad(k % 60)}`;
   const paso = bins.length > 16 ? 2 : 1;
   const [kTop, nTop] = bins.reduce((a, b) => (b[1] > a[1] ? b : a));
   const antel = [
@@ -400,10 +523,10 @@ function pintarHoras(rows) {
     antes && `el ${pct(antes, total)} % con más antelación`,
   ].filter(Boolean);
   box.innerHTML = `
-    <p class="answer">El tramo con más reservas es de <strong>${lbl(kTop)} a ${lbl(kTop + 30)}</strong>: ${nTop} de ${total} (${pct(nTop, total)} %). ${antel.length ? "Además, " + antel.join(" y ") + "." : ""}</p>
+    <p class="answer">El tramo con más reservas es de <strong>${minToHM(kTop)} a ${minToHM(kTop + 30)}</strong>: ${nTop} de ${total} (${pct(nTop, total)} %). ${antel.length ? "Además, " + antel.join(" y ") + "." : ""}</p>
     <div class="hist" role="img" aria-label="Reservas hechas por tramo de media hora">
       <div class="cols">${bins.map(([k, n]) => `
-        <div class="col${n === max ? " top" : ""}" title="${lbl(k)}–${lbl(k + 30)}: ${n}">
+        <div class="col${n === max ? " top" : ""}" title="${minToHM(k)}–${minToHM(k + 30)}: ${n}">
           <span class="n">${n || ""}</span>
           <div class="b" style="height:${n ? (100 * n / max) * .85 : 0}%"></div>
         </div>`).join("")}</div>
@@ -411,40 +534,70 @@ function pintarHoras(rows) {
     </div>`;
 }
 
+/* ---------- Quién reserva antes: un punto por reserva ---------- */
+let verTodosMadr = false;
+function pintarMadrugadores(rows) {
+  const box = document.getElementById("madrugadores");
+  const per = new Map();
+  for (const r of rows.filter(conHora)) {
+    if (!per.has(r.estado)) per.set(r.estado, []);
+    per.get(r.estado).push(minutosDet(r));
+  }
+  if (!per.size) { box.innerHTML = `<p class="empty">Aún no hay reservas con hora conocida. Se irá llenando en los próximos días.</p>`; return; }
+  const lista = [...per.entries()].map(([v, ts]) => ({ v, ts, med: mediana(ts) }))
+    .sort((a, b) => a.med - b.med || b.ts.length - a.ts.length);
+  const fijos = lista.filter(x => x.ts.length >= 2).slice(0, 3)
+    .map(x => `${esc(x.v)} (hacia las ${minToHM(Math.round(x.med / 5) * 5)})`);
+  const vis = verTodosMadr ? lista : lista.slice(0, 15);
+
+  const W = Math.max(300, box.clientWidth || 340) - 24, L = 64, R = 10, rowH = 24, top = 8, axisH = 22;
+  const H = top + vis.length * rowH + axisH;
+  const todas = vis.flatMap(x => x.ts);
+  const x0 = Math.min(6 * 60, ...todas), x1 = Math.max(22 * 60 + 30, ...todas);
+  const X = m => L + (m - x0) / (x1 - x0) * (W - L - R);
+  let svg = `<rect class="band" x="${X(390)}" y="${top - 4}" width="${X(540) - X(390)}" height="${vis.length * rowH + 4}" rx="3"/>`;
+  for (let h = Math.ceil(x0 / 120) * 2; h * 60 <= x1; h += 2) {
+    svg += `<line class="grid" x1="${X(h * 60)}" x2="${X(h * 60)}" y1="${top - 4}" y2="${top + vis.length * rowH}"/>`;
+    svg += `<text class="tick" x="${X(h * 60)}" y="${H - 6}" text-anchor="middle">${h}h</text>`;
+  }
+  vis.forEach((x, i) => {
+    const y = top + i * rowH + rowH / 2;
+    svg += `<text class="lab" x="${L - 8}" y="${y + 4}" text-anchor="end">${esc(x.v)}</text>`;
+    x.ts.forEach(m => { svg += `<circle class="dot" cx="${X(m)}" cy="${y}" r="5"><title>${esc(x.v)}: ${minToHM(m)}</title></circle>`; });
+  });
+  box.innerHTML = `
+    ${fijos.length ? `<p class="answer">Los que reservan más temprano: ${listaTexto(fijos)}.</p>` : ""}
+    <div class="dots"><svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Hora a la que reserva cada vivienda">${svg}</svg></div>
+    ${lista.length > 15 ? `<button class="more" type="button" id="more-madr">${verTodosMadr ? "Ver solo las 15 primeras" : `Ver las ${lista.length} viviendas`}</button>` : ""}`;
+  const b = document.getElementById("more-madr");
+  if (b) b.onclick = () => { verTodosMadr = !verTodosMadr; pintarMadrugadores(enPeriodo(ALL)); };
+}
+
 /* ---------- Horarios más reservados: mapa de calor día x hora ---------- */
 function pintarFranjas(rows) {
   const box = document.getElementById("franjas");
   const hoy = hoyISO();
-  const celdas = new Map(); // "inicio|dia" -> [vistos, reservados]
-  const inicios = new Set();
+  const celdas = new Map(), inicios = new Set();
   let vistos = 0, reservados = 0;
   for (const r of rows) {
     if (r.fecha >= hoy) continue;
-    const dia = normDia(r.dia_semana);
-    const k = `${r.inicio}|${dia}`;
+    const k = `${r.inicio}|${normDia(r.dia_semana)}`;
     const s = celdas.get(k) || [0, 0];
     s[0]++; vistos++;
     if (reservada(r)) { s[1]++; reservados++; }
-    celdas.set(k, s);
-    inicios.add(r.inicio);
+    celdas.set(k, s); inicios.add(r.inicio);
   }
   if (!celdas.size) {
     box.innerHTML = `<p class="empty">Todavía no hay ningún día completo registrado. Los primeros datos aparecerán mañana.</p>`;
     return;
   }
   const filas = [...inicios].sort();
-  const ranking = [...celdas.entries()]
-    // Orden con suavizado (n+1)/(v+2): con pocos días, un 2 de 2 no gana a un 9 de 10
-    .map(([k, [v, n]]) => ({ k, v, n, p: n / v, orden: (n + 1) / (v + 2) }))
-    .sort((a, b) => b.orden - a.orden || b.n - a.n)
-    .slice(0, 3)
-    .filter(x => x.n > 0);
-  const nombre = x => { const [i, d] = x.k.split("|"); return `${PLURAL[d] || d} a las ${hm(i)} (${Math.round(100 * x.p)} %)`; };
-  const lista = ranking.map(nombre);
-  const frase = lista.length > 1 ? lista.slice(0, -1).join(", ") + " y " + lista.at(-1) : lista[0];
-
+  // Orden con suavizado (n+1)/(v+2): con pocos días, un 2 de 2 no gana a un 9 de 10
+  const top = [...celdas.entries()].map(([k, [v, n]]) => ({ k, v, n, p: n / v, orden: (n + 1) / (v + 2) }))
+    .sort((a, b) => b.orden - a.orden || b.n - a.n).slice(0, 3).filter(x => x.n > 0)
+    .map(x => { const [i, d] = x.k.split("|"); return `${PLURAL[d] || d} a las ${hm(i)} (${Math.round(100 * x.p)} %)`; });
   box.innerHTML = `
-    <p class="answer">En conjunto, la pista ha estado reservada el <strong>${pct(reservados, vistos)} %</strong> de las franjas.${frase ? ` Los horarios con más demanda son los ${frase}.` : ""}</p>
+    <p class="answer">En conjunto, la pista ha estado reservada el <strong>${pct(reservados, vistos)} %</strong> de las franjas.${top.length ? ` Los horarios con más demanda son los ${listaTexto(top)}.` : ""}</p>
     <div class="heat">
       <table>
         <thead><tr><th></th>${INICIAL.map((l, i) => `<th scope="col" title="${DIAS[i]}">${l}</th>`).join("")}</tr></thead>
@@ -462,32 +615,80 @@ function pintarFranjas(rows) {
 /* ---------- Hoy y mañana ---------- */
 function pintarProximas() {
   const box = document.getElementById("proximas");
-  const hoy = hoyISO();
-  const porDia = new Map();
+  const hoy = hoyISO(), porDia = new Map();
   for (const r of ALL.filter(r => r.fecha >= hoy).sort((a, b) => (a.fecha + a.inicio).localeCompare(b.fecha + b.inicio))) {
     if (!porDia.has(r.fecha)) porDia.set(r.fecha, []);
     porDia.get(r.fecha).push(r);
   }
   if (!porDia.size) { box.innerHTML = `<p class="empty">No hay datos de hoy todavía. Aparecerán tras la próxima comprobación.</p>`; return; }
-  box.innerHTML = `<div class="days">${[...porDia.entries()].slice(0, 2).map(([fecha, rs]) => `
-    <div class="day"><h3>${fecha === hoy ? "Hoy" : "Mañana"}, ${fechaLarga(fecha).split(",")[1].trim()}</h3>
-      <ul>${rs.map(r => `<li><span>${hm(r.inicio)}–${hm(r.fin)}</span>${reservada(r)
-        ? `<span class="taken">${esc(r.estado)}</span>` : `<span class="free">Libre</span>`}</li>`).join("")}</ul>
-    </div>`).join("")}</div>`;
+  box.innerHTML = [...porDia.entries()].slice(0, 2).map(([fecha, rs]) => `
+    <h3 class="dayh">${fecha === hoy ? "Hoy" : "Mañana"}, ${fechaCorta(fecha)}</h3>
+    <div class="slots">${rs.map(r => reservada(r)
+      ? `<div class="slot taken"><b>${hm(r.inicio)}</b><span>${esc(r.estado)}</span></div>`
+      : `<div class="slot free"><b>${hm(r.inicio)}</b><span>Libre</span></div>`).join("")}</div>`).join("");
 }
 
+/* ---------- Diario de reservas ---------- */
+function pintarDiario(rows) {
+  const box = document.getElementById("diario");
+  const items = [];
+  for (const r of rows.filter(reservada)) if (coincide(r.estado, consulta)) items.push({ tipo: "res", r });
+  for (const c of cancelaciones()) if (coincide(c.antes, consulta)) items.push({ tipo: "anul", r: c });
+  if (!items.length) {
+    box.innerHTML = `<p class="empty">${consulta ? `No hay reservas de «${esc(consulta.trim())}» en este periodo.` : "No hay reservas en este periodo."}</p>`;
+    return;
+  }
+  const porDia = new Map();
+  for (const it of items) { if (!porDia.has(it.r.fecha)) porDia.set(it.r.fecha, []); porDia.get(it.r.fecha).push(it); }
+  const dias = [...porDia.keys()].sort().reverse();
+  const visibles = consulta ? dias : dias.slice(0, diasDiario);
+  const linea = it => {
+    const r = it.r, t = `${hm(r.inicio)}–${hm(r.fin)}`;
+    if (it.tipo === "anul") {
+      const ya = r.estado && r.estado !== "LIBRE" ? ` y la cogió <button class="linkish" type="button" data-ver="${esc(r.estado)}">${esc(r.estado)}</button>` : "";
+      return `<div class="entry cancel"><span class="t">${t}</span><span class="av sm ghost" aria-hidden="true">✕</span><span class="w">Anulada por <button class="linkish" type="button" data-ver="${esc(r.antes)}">${esc(r.antes)}</button>${ya}</span>
+        <span class="m">Detectado ${cuando(r.detectado)}</span></div>`;
+    }
+    return `<div class="entry"><span class="t">${t}</span>${avatar(r.estado, " sm")}<span class="w"><button class="linkish" type="button" data-ver="${esc(r.estado)}">${esc(r.estado)}</button></span>
+      <span class="m">${momento(r)}</span></div>`;
+  };
+  const resumen = consulta ? `<p class="answer">${items.filter(i => i.tipo === "res").length} reservas de <strong>${esc(consulta.trim().toUpperCase())}</strong> en este periodo. <button class="linkish" type="button" id="limpiar">Ver todas</button></p>` : "";
+  box.innerHTML = resumen + visibles.map(f => `
+    <div class="diary"><h3>${nombreDia(f)}</h3>
+      ${porDia.get(f).sort((a, b) => a.r.inicio.localeCompare(b.r.inicio) || (a.tipo === "anul" ? -1 : 1)).map(linea).join("")}
+    </div>`).join("") +
+    (!consulta && dias.length > visibles.length ? `<button class="more" type="button" id="more-diario">Ver ${Math.min(7, dias.length - visibles.length)} días más</button>` : "");
+  box.querySelectorAll("[data-ver]").forEach(b => b.addEventListener("click", () => irAlDiario(b.dataset.ver)));
+  const lim = document.getElementById("limpiar");
+  if (lim) lim.onclick = () => { document.getElementById("buscar").value = ""; consulta = ""; pintarDiario(enPeriodo(ALL)); };
+  const more = document.getElementById("more-diario");
+  if (more) more.onclick = () => { diasDiario += 7; pintarDiario(enPeriodo(ALL)); };
+}
+
+function irAlDiario(viv) {
+  const input = document.getElementById("buscar");
+  input.value = viv; consulta = viv;
+  pintarDiario(enPeriodo(ALL));
+  document.getElementById("diario-sec").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}
+
+/* ---------- Arranque ---------- */
 function pintar() {
   const rows = enPeriodo(ALL);
   pintarRanking(rows);
   pintarHoras(rows);
+  pintarMadrugadores(rows);
   pintarFranjas(rows);
+  pintarDiario(rows);
 }
 
 document.querySelectorAll(".period button").forEach(b => b.addEventListener("click", () => {
-  periodo = +b.dataset.days; verTodos = false;
+  periodo = +b.dataset.days; verTodos = false; verTodosMadr = false; diasDiario = 7;
   document.querySelectorAll(".period button").forEach(x => x.setAttribute("aria-pressed", x === b));
   pintar();
 }));
+document.getElementById("buscar").addEventListener("input", e => { consulta = e.target.value; pintarDiario(enPeriodo(ALL)); });
+let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => ALL.length && pintarMadrugadores(enPeriodo(ALL)), 200); });
 
 const cargar = (f, opcional) => fetch(`${f}?v=${Date.now()}`, { cache: "no-store" })
   .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
