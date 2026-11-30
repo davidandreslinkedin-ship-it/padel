@@ -13,3 +13,4 @@ fecha,dia_semana,inicio,fin,antes,estado,detectado
 2026-12-01,martes,17:00,18:00,,LIBRE,2026-11-30 06:59
 2026-12-01,martes,18:00,19:30,,LIBRE,2026-11-30 06:59
 2026-12-01,martes,19:30,21:00,,LIBRE,2026-11-30 06:59
+2026-12-01,martes,19:30,21:00,LIBRE,P10 1-1,2026-11-30 12:51
