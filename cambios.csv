@@ -21,3 +21,4 @@ fecha,dia_semana,inicio,fin,antes,estado,detectado
 2026-12-02,miércoles,18:00,19:30,,LIBRE,2026-12-01 08:05
 2026-12-02,miércoles,19:30,21:00,,LIBRE,2026-12-01 08:05
 2026-12-02,miércoles,19:30,21:00,LIBRE,P7 B-4,2026-12-01 14:50
+2026-12-01,martes,17:00,18:00,LIBRE,P3 1-3,2026-12-01 18:51
