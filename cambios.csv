@@ -67,3 +67,4 @@ fecha,dia_semana,inicio,fin,antes,estado,detectado
 2026-12-08,martes,17:00,18:00,,LIBRE,2026-12-07 06:59
 2026-12-08,martes,18:00,19:30,,LIBRE,2026-12-07 06:59
 2026-12-08,martes,19:30,21:00,,LIBRE,2026-12-07 06:59
+2026-12-08,martes,19:30,21:00,LIBRE,P17 2-2,2026-12-07 13:56
