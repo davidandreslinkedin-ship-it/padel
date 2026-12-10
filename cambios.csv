@@ -92,3 +92,4 @@ fecha,dia_semana,inicio,fin,antes,estado,detectado
 2026-12-11,viernes,17:00,18:30,,LIBRE,2026-12-10 07:39
 2026-12-11,viernes,18:30,20:00,,LIBRE,2026-12-10 07:39
 2026-12-11,viernes,20:00,22:00,,P3 1-4,2026-12-10 07:39
+2026-12-10,jueves,17:00,18:00,LIBRE,P3 1-3,2026-12-10 17:30
