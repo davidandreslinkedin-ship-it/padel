@@ -1,19 +1,19 @@
 tipo_dia,franja,dias_vistos,dias_reservada,ocupacion_%
-laborable,19:30-21:00,14,13,93
 fin de semana,10:00-11:30,10,9,90
+laborable,19:30-21:00,15,13,87
 fin de semana,11:30-13:00,10,8,80
 fin de semana,17:00-18:00,4,3,75
 fin de semana,18:00-19:30,4,3,75
 laborable,20:00-22:00,6,3,50
+laborable,17:00-18:00,15,6,40
 fin de semana,13:00-14:00,10,4,40
-laborable,17:00-18:00,14,5,36
 fin de semana,20:00-22:00,6,2,33
 laborable,18:30-20:00,6,2,33
-laborable,10:00-11:30,20,5,25
 fin de semana,19:30-21:00,4,1,25
-laborable,18:00-19:30,14,3,21
+laborable,10:00-11:30,21,5,24
+laborable,18:00-19:30,15,3,20
 fin de semana,17:00-18:30,6,1,17
 fin de semana,18:30-20:00,6,1,17
-laborable,13:00-14:00,20,3,15
-laborable,11:30-13:00,20,2,10
+laborable,13:00-14:00,21,3,14
+laborable,11:30-13:00,21,2,10
 laborable,17:00-18:30,6,0,0
